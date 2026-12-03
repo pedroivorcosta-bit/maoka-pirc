@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2A2624">
+<title>Maoka · PIRC U.AI</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232A2624'/%3E%3Cpath d='M16 8L25 24H7Z' fill='%23FF5C61'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css?v=5">
+</head>
+<body>
+<div class="app">
+  <header class="topo">
+    <div class="topo-linha">
+      <div>
+        <p class="cliente" id="cliente"></p>
+        <p class="atualizado" id="atualizado"></p>
+      </div>
+      <div class="selo">
+        <span class="logo" aria-label="pirc u.ai"><span class="pirc">p<span class="i">ı<svg viewBox="0 0 120 104" aria-hidden="true"><path d="M60 0L120 104H0Z"/></svg></span>rc</span><span class="uai">u.ai</span></span>
+      </div>
+    </div>
+  </header>
+  <p class="aviso" id="aviso">Demonstração com valores ilustrativos.</p>
+  <main>
+    <div id="telas"></div>
+    <p class="rodape">PIRC U.AI · Menos planilha, mais decisão.</p>
+  </main>
+</div>
+<nav class="nav" aria-label="Seções">
+  <div class="nav-in" id="nav"></div>
+</nav>
+<script>
+  // ?c=maoka escolhe o cliente (arquivo em clientes/). Padrão: maoka.
+  (function () {
+    var c = (new URLSearchParams(location.search).get("c") || "maoka").replace(/[^a-z0-9-]/gi, "");
+    var s = document.createElement("script");
+    s.src = "clientes/" + c + ".js?v=" + Date.now();
+    s.onload = function () { var a = document.createElement("script"); a.src = "app.js?v=5"; document.body.appendChild(a); };
+    s.onerror = function () { document.querySelector("main").innerHTML = "<p>Cliente “" + c + "” não encontrado.</p>"; };
+    document.body.appendChild(s);
+  })();
+</script>
+</body>
+</html>
